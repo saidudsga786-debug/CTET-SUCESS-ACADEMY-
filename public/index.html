@@ -3,18 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>CTET Success Academy</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 *{box-sizing:border-box}
+
 body{
  margin:0;
  font-family:Arial,sans-serif;
  background:#f3f6fc;
  color:#17243a;
 }
+
 header{
  background:#142b50;
  color:white;
@@ -24,7 +27,13 @@ header{
  align-items:center;
  flex-wrap:wrap;
 }
-main{max-width:1000px;margin:auto;padding:20px}
+
+main{
+ max-width:1000px;
+ margin:auto;
+ padding:20px;
+}
+
 .box{
  background:white;
  padding:22px;
@@ -32,6 +41,7 @@ main{max-width:1000px;margin:auto;padding:20px}
  border-radius:12px;
  box-shadow:0 2px 8px #0001;
 }
+
 .hero{
  background:linear-gradient(120deg,#17345f,#3768e8);
  color:white;
@@ -39,6 +49,7 @@ main{max-width:1000px;margin:auto;padding:20px}
  border-radius:12px;
  margin-bottom:20px;
 }
+
 input,select,textarea{
  width:100%;
  padding:12px;
@@ -46,6 +57,7 @@ input,select,textarea{
  border:1px solid #ccd5e3;
  border-radius:7px;
 }
+
 button{
  background:#315ee8;
  color:white;
@@ -55,23 +67,28 @@ button{
  cursor:pointer;
  margin:5px 3px;
 }
+
 button:hover{opacity:.85}
+
 .secondary{background:#68758a}
+
 .card{
  border:1px solid #dce3ef;
  border-radius:10px;
  padding:15px;
  margin:12px 0;
 }
+
 .hidden{display:none}
-.message{font-size:14px;color:#315ee8}
-.grid{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:15px;
+
+.message{
+ font-size:14px;
+ color:#315ee8;
 }
+
 @media(max-width:600px){
- .grid{grid-template-columns:1fr}
+ main{padding:12px}
+ .box{padding:16px}
 }
 </style>
 </head>
@@ -80,10 +97,11 @@ button:hover{opacity:.85}
 
 <header>
  <h2>🎓 CTET Success Academy</h2>
+
  <div>
   <span id="userLabel">Not signed in</span>
   <button id="logoutBtn" class="secondary hidden"
-   onclick="logout()">Logout</button>
+  onclick="logout()">Logout</button>
  </div>
 </header>
 
@@ -96,99 +114,213 @@ button:hover{opacity:.85}
 </section>
 
 <section class="box">
- <h2>Student Registration & Login</h2>
 
- <input id="email" type="email"
-  placeholder="Enter your email address">
+<h2>Student Registration & Login</h2>
 
- <input id="password" type="password"
-  placeholder="Enter your password">
+<input id="email" type="email"
+placeholder="Enter your email address">
 
- <button onclick="signup()">Create Account</button>
- <button onclick="login()">Student Login</button>
+<input id="password" type="password"
+placeholder="Enter your password">
 
- <p id="authMessage" class="message"></p>
+<button id="signupBtn" type="button">Create Account</button>
+
+<button id="loginBtn" type="button">Student Login</button>
+
+<p id="authMessage" class="message" aria-live="polite"></p>
+
 </section>
 
 <section class="box">
- <h2>📚 CTET Question Bank</h2>
 
- <input id="search" placeholder="Search year or session"
-  oninput="showSets()">
+<h2>📚 CTET Question Bank</h2>
 
- <div id="questionSets">Loading question sets...</div>
+<input id="search"
+placeholder="Search year, session or paper">
+
+<div id="questionSets">Loading question sets...</div>
+
 </section>
 
 <section class="box">
- <h2>👤 My Student Dashboard</h2>
- <div id="dashboard">Please log in to see your dashboard.</div>
+
+<h2>👤 My Student Dashboard</h2>
+
+<div id="dashboard">
+Please log in to see your dashboard.
+</div>
+
 </section>
 
 <section class="box hidden" id="adminSection">
- <h2>Admin Question Upload</h2>
 
- <label>Year</label>
- <input id="year" type="number" placeholder="2024">
+<h2>Admin Question Upload</h2>
 
- <label>Session</label>
- <input id="session" placeholder="December 2024">
+<label>Year</label>
+<input id="year" type="number" placeholder="2024">
 
- <label>Paper</label>
- <select id="paper">
-  <option>Paper I</option>
-  <option>Paper II</option>
- </select>
+<label>Session</label>
+<input id="session" placeholder="December 2024">
 
- <label>Set Code</label>
- <input id="setCode" placeholder="Set A">
+<label>Paper</label>
+<select id="paper">
+<option>Paper I</option>
+<option>Paper II</option>
+</select>
 
- <label>Duration in minutes</label>
- <input id="duration" type="number" value="150">
+<label>Set Code</label>
+<input id="setCode" placeholder="Set A">
 
- <label>Access</label>
- <select id="access">
-  <option value="free">Free</option>
-  <option value="paid">Premium</option>
- </select>
+<label>Duration in minutes</label>
+<input id="duration" type="number" value="150">
 
- <label>Question Paper URL</label>
- <input id="paperUrl" type="url">
+<label>Access</label>
+<select id="access">
+<option value="free">Free</option>
+<option value="paid">Premium</option>
+</select>
 
- <label>Official Answer Key URL</label>
- <input id="keyUrl" type="url">
+<label>Question Paper URL</label>
+<input id="paperUrl" type="url">
 
- <label>Questions in JSON format</label>
- <textarea id="questions" rows="8"
- placeholder='[{"q":"Question?","options":["A","B","C","D"],"answer":0,"explanation":"Explanation"}]'></textarea>
+<label>Official Answer Key URL</label>
+<input id="keyUrl" type="url">
 
- <button onclick="uploadSet()">Publish Question Set</button>
- <p id="adminMessage"></p>
+<label>Questions in JSON format</label>
+
+<textarea id="questions" rows="8"
+placeholder='[{"q":"Question?","options":["A","B","C","D"],"answer":0,"explanation":"Explanation"}]'></textarea>
+
+<button id="uploadBtn" type="button">
+Publish Question Set
+</button>
+
+<p id="adminMessage"></p>
+
 </section>
 
 </main>
 
 <script>
 
-// IMPORTANT: Enter your actual Supabase project details here.
-const SUPABASE_URL = https://gyptnfboyqsoqraknsin.supabase.co
-const SUPABASE_ANON_KEY = sb_publishable_3iOiH_jvVbMLb4oE-N0P1A_Nq95AXUt
+// ==================================
+// SUPABASE CONFIGURATION
+// ==================================
 
-const sb = window.supabase.createClient(
- SUPABASE_URL,
- SUPABASE_ANON_KEY
-);
+// IMPORTANT: Replace these two values with your
+// actual Supabase Project URL and Publishable Key.
 
+const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+
+const SUPABASE_ANON_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
+
+
+// ==================================
+// INITIALIZE SUPABASE
+// ==================================
+
+const el = id => document.getElementById(id);
+
+let sb = null;
 let token = null;
 let me = null;
 let sets = [];
-
-const el = id => document.getElementById(id);
 
 function showMessage(message){
  el("authMessage").textContent = message;
 }
 
-async function api(url, options = {}){
+function initializeApp(){
+
+ if(!window.supabase){
+  showMessage("Supabase library could not load. Please refresh the page.");
+  return;
+ }
+
+ if(
+  SUPABASE_URL === "YOUR_SUPABASE_PROJECT_URL" ||
+  SUPABASE_ANON_KEY === "YOUR_SUPABASE_PUBLISHABLE_KEY"
+ ){
+  showMessage("Supabase configuration is missing.");
+  return;
+ }
+
+ try{
+
+  sb = window.supabase.createClient(
+   SUPABASE_URL,
+   SUPABASE_ANON_KEY
+  );
+
+  // Registration and login buttons
+  el("signupBtn").addEventListener("click",signup);
+  el("loginBtn").addEventListener("click",login);
+  el("uploadBtn").addEventListener("click",uploadSet);
+
+  el("search").addEventListener("input",showSets);
+
+  // Authentication state
+  sb.auth.onAuthStateChange((event,session)=>{
+
+   token = session?.access_token || null;
+
+   if(!token){
+    me = null;
+    updateHeader();
+
+    el("adminSection").classList.add("hidden");
+
+    el("dashboard").textContent =
+     "Please log in to see your dashboard.";
+   }
+
+  });
+
+  checkSession();
+  loadSets();
+
+ }catch(error){
+  showMessage("Initialization error: "+error.message);
+ }
+
+}
+
+
+// ==================================
+// CHECK EXISTING LOGIN
+// ==================================
+
+async function checkSession(){
+
+ try{
+
+  const {data,error} = await sb.auth.getSession();
+
+  if(error) throw error;
+
+  if(data.session){
+
+   token = data.session.access_token;
+
+   await refreshDashboard();
+
+  }
+
+ }catch(error){
+
+  showMessage(error.message);
+
+ }
+
+}
+
+
+// ==================================
+// API CONNECTION
+// ==================================
+
+async function api(url,options={}){
+
  const response = await fetch(url,{
   ...options,
   headers:{
@@ -205,17 +337,31 @@ async function api(url, options = {}){
  }
 
  return data;
+
 }
 
+
+// ==================================
 // STUDENT REGISTRATION
+// ==================================
+
 async function signup(){
+
  try{
+
   const email = el("email").value.trim();
   const password = el("password").value;
 
   if(!email || !password){
    throw new Error("Enter email and password.");
   }
+
+  if(password.length < 6){
+   throw new Error("Password must contain at least 6 characters.");
+  }
+
+  el("signupBtn").disabled = true;
+  showMessage("Creating your account...");
 
   const {data,error} = await sb.auth.signUp({
    email,
@@ -224,26 +370,53 @@ async function signup(){
 
   if(error) throw error;
 
-  showMessage(
-   data.session
-   ? "Registration successful. You can now log in."
-   : "Registration submitted. Check your email for confirmation."
-  );
+  if(data.session){
+
+   token = data.session.access_token;
+
+   await refreshDashboard();
+
+   showMessage("Registration successful!");
+
+  }else{
+
+   showMessage(
+    "Registration submitted. Please check your email for confirmation."
+   );
+
+  }
 
  }catch(error){
+
   showMessage(error.message);
+
+ }finally{
+
+  el("signupBtn").disabled = false;
+
  }
+
 }
 
+
+// ==================================
 // STUDENT LOGIN
+// ==================================
+
 async function login(){
+
  try{
+
   const email = el("email").value.trim();
   const password = el("password").value;
 
   if(!email || !password){
-   throw new Error("Enter your email and password.");
+   throw new Error("Enter email and password.");
   }
+
+  el("loginBtn").disabled = true;
+
+  showMessage("Signing in...");
 
   const {data,error} = await sb.auth.signInWithPassword({
    email,
@@ -259,34 +432,69 @@ async function login(){
   showMessage("Login successful!");
 
  }catch(error){
+
   showMessage(error.message);
+
+ }finally{
+
+  el("loginBtn").disabled = false;
+
  }
+
 }
 
+
+// ==================================
 // LOGOUT
+// ==================================
+
 async function logout(){
- await sb.auth.signOut();
- token = null;
- me = null;
 
- el("adminSection").classList.add("hidden");
- el("dashboard").textContent =
-  "Please log in to see your dashboard.";
+ try{
 
- updateHeader();
- showMessage("You have logged out.");
+  await sb.auth.signOut();
+
+  token = null;
+  me = null;
+
+  el("adminSection").classList.add("hidden");
+
+  el("dashboard").textContent =
+   "Please log in to see your dashboard.";
+
+  updateHeader();
+
+  showMessage("You have logged out.");
+
+ }catch(error){
+
+  showMessage(error.message);
+
+ }
+
 }
 
+
+// ==================================
 // HEADER
+// ==================================
+
 function updateHeader(){
+
  el("userLabel").textContent =
   me ? me.email : "Not signed in";
 
  el("logoutBtn").classList.toggle("hidden",!me);
+
 }
 
-// LOAD STUDENT DETAILS
+
+// ==================================
+// STUDENT DASHBOARD
+// ==================================
+
 async function refreshDashboard(){
+
  me = await api("/api/me");
 
  updateHeader();
@@ -296,71 +504,132 @@ async function refreshDashboard(){
   (me.premium ? "Premium Member" : "Free Student Account");
 
  if(me.role === "admin"){
+
   el("adminSection").classList.remove("hidden");
+
+ }else{
+
+  el("adminSection").classList.add("hidden");
+
  }
 
  await loadHistory();
+
 }
 
+
+// ==================================
 // LOAD QUESTION SETS
+// ==================================
+
 async function loadSets(){
+
  try{
+
   sets = await api("/api/sets");
+
   showSets();
+
  }catch(error){
+
   el("questionSets").textContent =
-   "Unable to load question bank: " + error.message;
+   "Unable to load question bank: "+error.message;
+
  }
+
 }
 
+
+// ==================================
 // DISPLAY QUESTION SETS
+// ==================================
+
 function showSets(){
+
  const search = el("search").value.toLowerCase();
 
  const filtered = sets.filter(item =>
-  (item.year+" "+item.session+" "+item.paper)
-  .toLowerCase().includes(search)
+
+  (item.year+" "+item.session+" "+item.paper+" "+item.set_code)
+  .toLowerCase()
+  .includes(search)
+
  );
 
- el("questionSets").innerHTML = filtered.map(item => `
+ el("questionSets").innerHTML = filtered.map(item=>`
+
   <div class="card">
+
    <h3>${item.year} - ${escapeHTML(item.session)}</h3>
-   <p>${escapeHTML(item.paper)} | ${escapeHTML(item.set_code)}</p>
+
+   <p>
+    ${escapeHTML(item.paper)} |
+    ${escapeHTML(item.set_code)}
+   </p>
+
    <p>Duration: ${item.duration_minutes} minutes</p>
-   <button onclick="startTest('${item.id}')">Start Test</button>
+
+   <button onclick="startTest('${item.id}')">
+    Start Test
+   </button>
+
   </div>
+
  `).join("") || "No question sets available.";
+
 }
 
+
+// ==================================
+// HTML SECURITY
+// ==================================
+
 function escapeHTML(value){
+
  return String(value ?? "").replace(/[&<>"']/g,c=>({
+
   "&":"&amp;",
   "<":"&lt;",
   ">":"&gt;",
   '"':"&quot;",
   "'":"&#39;"
+
  }[c]));
+
 }
 
+
+// ==================================
 // START TEST
+// ==================================
+
 async function startTest(id){
+
  if(!me){
+
   alert("Please log in first.");
   return;
+
  }
 
  try{
+
   const test = await api("/api/sets/"+id);
 
   let answers = [];
 
   for(let i=0;i<test.questions.length;i++){
+
    const q = test.questions[i];
 
    const answer = prompt(
+
     (i+1)+". "+q.q+"\n"+
+
     q.options.map((o,j)=>"ABCD"[j]+". "+o).join("\n")+
+
     "\nEnter A, B, C or D:"
+
    );
 
    if(answer === null) return;
@@ -370,6 +639,7 @@ async function startTest(id){
    );
 
    answers.push(index < 0 ? null : index);
+
   }
 
   const result = await api(
@@ -381,37 +651,65 @@ async function startTest(id){
   );
 
   alert(
+
    "Your Score: "+result.score+"/"+result.total+
    "\nCorrect: "+result.correct+
    "\nIncorrect: "+result.incorrect+
    "\nUnanswered: "+result.unanswered
+
   );
 
   await loadHistory();
 
  }catch(error){
+
   alert(error.message);
+
  }
+
 }
 
-// ADMIN UPLOAD
+
+// ==================================
+// ADMIN QUESTION UPLOAD
+// ==================================
+
 async function uploadSet(){
+
  try{
+
+  if(!me || me.role !== "admin"){
+   throw new Error("Admin access required.");
+  }
+
   const questions = JSON.parse(el("questions").value);
 
   await api("/api/admin/sets",{
+
    method:"POST",
+
    body:JSON.stringify({
+
     year:Number(el("year").value),
+
     session:el("session").value,
+
     paper:el("paper").value,
+
     set_code:el("setCode").value,
+
     duration_minutes:Number(el("duration").value),
+
     access:el("access").value,
+
     question_paper_url:el("paperUrl").value,
+
     official_key_url:el("keyUrl").value,
+
     questions
+
    })
+
   });
 
   el("adminMessage").textContent =
@@ -420,39 +718,50 @@ async function uploadSet(){
   await loadSets();
 
  }catch(error){
+
   el("adminMessage").textContent = error.message;
+
  }
+
 }
 
+
+// ==================================
 // STUDENT HISTORY
+// ==================================
+
 async function loadHistory(){
+
  try{
+
   const rows = await api("/api/attempts");
 
   el("dashboard").innerHTML =
-   "<h3>My Recent Attempts</h3>" +
-   (rows.map(item =>
+
+   "<h3>My Recent Attempts</h3>"+
+
+   (rows.map(item=>
+
     `<p>Score: ${item.score}/${item.total}</p>`
+
    ).join("") || "No attempts yet.");
 
  }catch(error){
+
   el("dashboard").textContent = error.message;
+
  }
+
 }
 
-// AUTHENTICATION SESSION
-sb.auth.onAuthStateChange((event,session)=>{
- token = session?.access_token || null;
 
- if(!token){
-  me = null;
-  updateHeader();
- }
-});
+// ==================================
+// START WEBSITE
+// ==================================
 
-// INITIAL LOAD
-loadSets();
+document.addEventListener("DOMContentLoaded",initializeApp);
 
 </script>
+
 </body>
 </html>
